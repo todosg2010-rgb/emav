@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMAV | Професионални Уеб Решения за Бизнеси</title>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
+
+  <!-- GSAP CDN -->
+  <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js)"></script>
+  <script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js)"></script>
+
+  <style>
+    :root {
+      --primary-cyan: #0891B2;
+      --primary-cyan-dark: #0E7490;
+      --primary-cyan-light: #67E8F9;
+      --gray-900: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --off-white: #f8fafc;
+      --shadow-cyan: 0 4px 14px rgba(8,145,178,0.4);
+    }
+
+    * {box-sizing:border-box;margin:0;padding:0;}
+    body {
+       font-family:'Inter',sans-serif;
+       background:var(--off-white);
+       color:var(--gray-800);
+       scroll-behavior:smooth;
+       overflow-x:hidden;
+    }
+
+    header.navbar {
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid #e2e8f0;
+      transition:box-shadow .35s ease;
+    }
+    .navbar-container {
+      max-width:1280px;margin:0 auto;
+      height:80px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 2rem;
+    }
+    .logo{
+      font-weight:800;font-size:2rem;letter-spacing:-0.01em;
+      color:var(--gray-900);text-decoration:none;cursor:pointer;
+    }
+    .logo span{color:var(--primary-cyan);animation:pulse 2s ease-in-out infinite;}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+    ul.nav-links{display:flex;gap:2.5rem;list-style:none;}
+    .nav-links a{
+      color:var(--gray-600);
+      text-decoration:none;font-weight:500;position:relative;padding:0.25rem 0;
+      transition:color .3s ease;
+    }
+    .nav-links a::after{
+      content:"";position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--primary-cyan);
+      transition:width .3s ease;
+    }
+    .nav-links a:hover{color:var(--primary-cyan);}
+    .nav-links a:hover::after{width:100%;}
+    .nav-cta{
+      background:var(--primary-cyan);color:#fff;padding:.7rem 1.6rem;border-radius:40px;
+      font-weight:600;box-shadow:var(--shadow-cyan);transition:transform .3s,box-shadow .3s;
+    }
+    .nav-cta:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(8,145,178,0.5);}
+    .mobile-menu-btn{display:none;}
+
+    /* Hero */
+    .hero{
+      padding:180px 1.5rem 140px;
+      text-align:center;max-width:900px;margin:0 auto;position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:"";position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+      width:800px;height:800px;
+      background:radial-gradient(circle,rgba(8,145,178,.1),transparent 70%);
+      border-radius:50%;filter:blur(10px);z-index:0;
+      animation:float 10s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{transform:translateX(-50%)translateY(0);}
+      50%{transform:translateX(-50%)translateY(25px);}
+    }
+    .hero-content{position:relative;z-index:1;}
+    .hero-badge{
+      display:inline-block;background:rgba(8,145,178,0.1);
+      padding:.6rem 1.2rem;border-radius:50px;
+      color:var(--primary-cyan-dark);font-weight:600;margin-bottom:1.2rem;
+    }
+    .hero h1{
+      font-size:4.5rem;font-weight:800;color:var(--gray-900);
+      margin-bottom:1.5rem;
+      line-height:1.1;letter-spacing:-0.02em;
+    }
+    .hero h1 .highlight{
+      background:linear-gradient(135deg,var(--primary-cyan),var(--primary-cyan-light));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .hero p{
+      color:var(--gray-600);font-size:1.3rem;max-width:600px;margin:0 auto 2.5rem;line-height:1.7;
+    }
+    .hero-buttons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+    .btn{
+      display:inline-flex;align-items:center;gap:.6rem;
+      font-weight:600;border-radius:50px;cursor:pointer;
+      transition:all .3s ease;padding:1.1rem 2.4rem;font-size:1.1rem;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--primary-cyan),var(--primary-cyan-dark));color:#fff;box-shadow:var(--shadow-cyan);
+    }
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(8,145,178,0.5);}
+    .btn-secondary{
+      background:#fff;border:2px solid #cbd5e1;color:var(--gray-800);
+    }
+    .btn-secondary:hover{background:var(--primary-cyan);color:#fff;border-color:var(--primary-cyan);transform:translateY(-3px);}
+
+    /* Services */
+    .services-preview{background:#fff;padding:120px 2rem;}
+    .section-header{text-align:center;margin-bottom:3rem;}
+    .section-label{
+      background:rgba(8,145,178,0.1);
+      color:var(--primary-cyan-dark);padding:.5rem 1rem;border-radius:30px;font-weight:600;font-size:.85rem;
+      letter-spacing:.05em;text-transform:uppercase;display:inline-block;margin-bottom:1rem;
+    }
+    .section-title{font-size:3rem;font-weight:800;color:var(--gray-900);margin-bottom:1rem;}
+    .section-subtitle{color:var(--gray-600);font-size:1.2rem;}
+
+    .services-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:2rem;max-width:1100px;margin:0 auto;
+    }
+    .service-card{
+      background:var(--off-white);border:1px solid #e2e8f0;
+      border-radius:20px;padding:2.5rem;transition:all .35s ease;position:relative;
+      overflow:hidden;
+    }
+    .service-card:hover{transform:translateY(-8px)scale(1.02);box-shadow:0 15px 30px rgba(0,0,0,0.08);}
+    .service-icon{
+      width:65px;height:65px;border-radius:18px;
+      background:linear-gradient(135deg,var(--primary-cyan),var(--primary-cyan-light));
+      display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;margin-bottom:1.5rem;
+    }
+    .service-card h3{font-size:1.5rem;margin-bottom:1rem;color:var(--gray-900);}
+    .service-card p{color:var(--gray-600);line-height:1.7;}
+
+    /* Proof */
+    .proof-section{
+      background:linear-gradient(135deg,var(--gray-900),#1e3a5f);
+      color:#fff;padding:100px 2rem;text-align:center;position:relative;
+    }
+    .proof-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2.5rem;
+      max-width:1000px;margin:0 auto;
+    }
+    .proof-item{cursor:pointer;transition:transform .3s ease;}
+    .proof-item:hover{transform:scale(1.1);}
+    .proof-number{
+      font-size:3.2rem;font-weight:800;
+      background:linear-gradient(135deg,var(--primary-cyan-light),var(--primary-cyan));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    }
+    .proof-label{color:rgba(255,255,255,0.85);font-size:1.1rem;}
+
+    /* Testimonials */
+    .testimonials-preview{background:var(--off-white);padding:120px 2rem;}
+    .testimonials-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;
+      max-width:1100px;margin:0 auto;
+    }
+    .testimonial-card{
+      background:#fff;box-shadow:0 8px 20px rgba(0,0,0,0.05);
+      border-radius:20px;padding:2.5rem;transition:transform .3s ease;
+      position:relative;
+    }
+    .testimonial-card:hover{transform:translateY(-8px);}
+    .testimonial-stars{color:#fbbf24;font-size:1.3rem;margin-bottom:1rem;letter-spacing:2px;}
+    .testimonial-text{color:var(--gray-700);font-style:italic;font-size:1.2rem;margin-bottom:1.5rem;}
+    .testimonial-author{display:flex;align-items:center;gap:1rem;}
+    .author-avatar{
+      width:55px;height:55px;border-radius:50%;
+      background:linear-gradient(135deg,var(--primary-cyan),var(--primary-cyan-light));
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;
+    }
+    .author-info h4{font-weight:700;color:var(--gray-900);}
+    .author-info p{font-size:.9rem;color:var(--gray-400);}
+
+    /* CTA */
+    .cta-section{
+      background:linear-gradient(135deg,var(--primary-cyan),var(--primary-cyan-dark));
+      color:#fff;padding:140px 2rem;text-align:center;position:relative;
+      overflow:hidden;
+    }
+    .cta-section h2{font-size:3rem;font-weight:800;margin-bottom:1.2rem;}
+    .cta-section p{font-size:1.25rem;margin-bottom:2.5rem;color:rgba(255,255,255,0.9);}
+    .cta-btn{
+      background:#fff;color:var(--primary-cyan-dark);
+      padding:1.3rem 3rem;border:none;border-radius:50px;
+      font-weight:700;font-size:1.25rem;cursor:pointer;transition:all .3s ease;
+      display:inline-flex;align-items:center;gap:.8rem;
+    }
+    .cta-btn:hover{transform:translateY(-4px)scale(1.03);}
+
+    /* Footer */
+    footer.footer{
+      background:var(--gray-900);color:#fff;padding:80px 2rem 40px;
+    }
+    .footer-content{
+      max-width:1200px;margin:0 auto 3rem;
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;
+    }
+    .footer-brand h3{font-weight:800;font-size:2.2rem;cursor:pointer;}
+    .footer-brand span{color:var(--primary-cyan);}
+    .footer-brand p{color:var(--gray-400);}
+    .social-link{
+      width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,0.1);
+      display:flex;align-items:center;justify-content:center;color:#fff;transition:all .3s ease;
+    }
+    .social-link:hover{background:var(--primary-cyan);transform:translateY(-4px);}
+    .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.1);}
+  </style>
+</head>
+
+<body>
+<header class="navbar">
+  <div class="navbar-container">
+    <a href="index.html" class="logo">EM<span>A</span>V</a>
+    <ul class="nav-links">
+      <li><a href="uslugi.html">Услуги</a></li>
+      <li><a href="dokazatelstva.html">Доказателства</a></li>
+      <li><a class="nav-cta" href="proekt.html">Запитване за Проект</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Доверени от 200+ Местни Бизнеса</div>
+    <h1>Уеб Дизайн, който Развива Вашия <span class="highlight">Бизнес</span></h1>
+    <p>Професионални уебсайтове за фризьорски салони, дентални клиники и местни бизнеси.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="proekt.html">Започнете Проекта →</a>
+      <a class="btn btn-secondary" href="uslugi.html">Вижте Услугите</a>
+    </div>
+  </div>
+</section>
+
+<section class="services-preview">
+  <div class="section-header">
+    <span class="section-label">Нашите Услуги</span>
+    <h2 class="section-title">Всичко за Успех Онлайн</h2>
+    <p class="section-subtitle">От дизайн до поддръжка - ние се грижим за техническото, вие за бизнеса.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🎨</div><h3>Персонализиран Дизайн</h3><p>Уникални уебсайтове без шаблони, създадени специално за вашия бранд.</p></div>
+    <div class="service-card"><div class="service-icon">📈</div><h3>Локално SEO</h3><p>Бъдете намерени локално – оптимизация за Google Maps и търсачки.</p></div>
+    <div class="service-card"><div class="service-icon">⏰</div><h3>Системи за Записване</h3><p>Онлайн резервации 24/7. Намалете неявките и запълнете календара автоматично.</p></div>
+  </div>
+</section>
+
+<section class="proof-section">
+  <div class="proof-grid">
+    <div class="proof-item"><span class="proof-number" data-target="200">0</span><span class="proof-label">Уебсайта</span></div>
+    <div class="proof-item"><span class="proof-number" data-target="98">0</span><span class="proof-label">% Удовлетворение</span></div>
+    <div class="proof-item"><span class="proof-number" data-target="5">0</span><span class="proof-label">★ Рейтинг</span></div>
+    <div class="proof-item"><span class="proof-number" data-target="24">0</span><span class="proof-label">Ч Поддръжка</span></div>
+  </div>
+</section>
+
+<section class="testimonials-preview">
+  <div class="section-header">
+    <span class="section-label">Препоръки</span>
+    <h2 class="section-title">Какво Казват Клиентите</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"За месец онлайн записванията ни се удвоиха."</p><div class="testimonial-author"><div class="author-avatar">МР</div><div class="author-info"><h4>Мартин Радев</h4><p>Собственик, Стилна Коса</p></div></div></div>
+    <div class="testimonial-card"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">"Нови пациенти с 60% повече още в първото тримесечие."</p><div class="testimonial-author"><div class="author-avatar">ДК</div><div class="author-info"><h4>Д‑р Катя Иванова</h4><p>Дентална Клиника Смайл</p></div></div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Готови ли сте да Растете?</h2>
+  <p>Присъединете се към 200+ бизнеса с EMAV. Безплатна консултация и оферта.</p>
+  <button class="cta-btn" onclick="location.href='proekt.html'">Заявете Проект →</button>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>EM<span>A</span>V</h3>
+      <p>Професионални уеб решения за бизнеси</p>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-link">F</a>
+      <a href="#" class="social-link">I</a>
+      <a href="#" class="social-link">L</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; <span id="year"></span> EMAV. Всички права запазени.</div>
+</footer>
+<script>
+// ----- Dynamic year -----
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ----- GSAP basic setup -----
+gsap.registerPlugin(ScrollTrigger);
+
+// Navbar shadow on scroll
+const navbar = document.querySelector(".navbar");
+window.addEventListener("scroll",()=>{
+  if(window.scrollY>60){navbar.style.boxShadow="0 4px 20px rgba(0,0,0,0.1)";}
+  else {navbar.style.boxShadow="none";}
+});
+
+// Hero entrance animation
+gsap.from(".hero-content>*",{
+  opacity:0,y:40,stagger:.2,duration:1.2,ease:"power3.out"
+});
+
+// Services fade in
+gsap.utils.toArray(".service-card").forEach((card,i)=>{
+  gsap.from(card,{
+    scrollTrigger:{trigger:card,start:"top 90%"},
+    y:40,opacity:0,duration:.8,delay:i*0.1
+  });
+});
+
+// Proof counter animation
+const counters=document.querySelectorAll(".proof-number");
+let counterPlayed=false;
+function animateCounters(){
+  if(counterPlayed) return;
+  const section=document.querySelector(".proof-section");
+  const rect=section.getBoundingClientRect();
+  if(rect.top<window.innerHeight && rect.bottom>0){
+    counters.forEach(num=>{
+      const target=+num.dataset.target;
+      gsap.to(num,{innerText:target,duration:2,snap:{innerText:1},ease:"power1.out"});
+    });
+    counterPlayed=true;
+  }
+}
+window.addEventListener("scroll",animateCounters);
+
+// Testimonials reveal
+gsap.utils.toArray(".testimonial-card").forEach(card=>{
+  gsap.from(card,{
+    scrollTrigger:{trigger:card,start:"top 90%"},
+    opacity:0,y:30,duration:.9
+  });
+});
+
+// CTA glow reveal
+gsap.from(".cta-section h2",{scrollTrigger:{trigger:".cta-section",start:"top 80%"},y:50,opacity:0,duration:1});
+gsap.from(".cta-section p",{scrollTrigger:{trigger:".cta-section",start:"top 80%"},y:50,opacity:0,duration:1,delay:.2});
+
+// ----- Confetti effect -----
+function createConfetti(x,y){
+  const colors=["#0891B2","#67E8F9","#0E7490","#94A3B8","#FBBF24"];
+  for(let i=0;i<25;i++){
+    const conf=document.createElement("div");
+    const size=Math.random()*8+4;
+    conf.style.position="fixed";
+    conf.style.left=x+"px";
+    conf.style.top=y+"px";
+    conf.style.width=size+"px";
+    conf.style.height=size+"px";
+    conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+    conf.style.borderRadius="2px";
+    conf.style.pointerEvents="none";
+    conf.style.zIndex="9999";
+    document.body.appendChild(conf);
+    const aX=(Math.random()-0.5)*300;
+    const aY=Math.random()*-400-100;
+    const rot=Math.random()*720-360;
+    gsap.to(conf,{
+      x:aX,y:aY,rotation:rot,opacity:0,scale:0.7,duration:1.8,ease:"power3.out",
+      onComplete:()=>conf.remove()
+    });
+  }
+}
+document.querySelectorAll("button,a.service-card,.proof-item,.social-link").forEach(el=>{
+  el.addEventListener("click",e=>{
+    const x=e.clientX,y=e.clientY;
+    createConfetti(x,y);
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"});
+  });
+});
+</script>
+</body>
+</html>
+
+
+

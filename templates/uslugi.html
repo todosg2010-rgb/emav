@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | EMAV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cyan: #0891B2;
+            --primary-cyan-dark: #0E7490;
+            --primary-cyan-light: #67E8F9;
+            --gold: #FBBF24;
+            --gold-dark: #F59E0B;
+            --white: #FFFFFF;
+            --off-white: #F8FAFC;
+            --gray-50: #F1F5F9;
+            --gray-100: #E2E8F0;
+            --gray-400: #94A3B8;
+            --gray-600: #475569;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-cyan: 0 4px 14px 0 rgba(8, 145, 178, 0.39);
+            --shadow-gold: 0 4px 14px 0 rgba(251, 191, 36, 0.39);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--off-white);
+            color: var(--gray-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Конфети */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-cyan);
+            position: absolute;
+            animation: confetti-fall 3s ease-out forwards;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 2px;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg) scale(0.5);
+            }
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-100);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo:active {
+            transform: scale(0.95);
+        }
+
+        .logo span {
+            color: var(--primary-cyan);
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-cyan);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:active {
+            transform: scale(0.95);
+        }
+
+        .nav-cta {
+            background: var(--primary-cyan);
+            color: white !important;
+            padding: 0.875rem 1.75rem !important;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-cyan);
+            animation: glow 2s ease-in-out infinite;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta::before {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-cyan-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.5);
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 4px 14px 0 rgba(8, 145, 178, 0.39); }
+            50% { box-shadow: 0 4px 25px 0 rgba(8, 145, 178, 0.6); }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--gray-800);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 2rem 100px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--gray-900), #1e3a5f);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(8, 145, 178, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: rotate 25s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(251, 191, 36, 0.2);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 0.625rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary-cyan-light), var(--primary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Ценова секция */
+        .pricing-section {
+            padding: 100px 2rem;
+            background: var(--off-white);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1), rgba(103, 232, 249, 0.1));
+            color: var(--primary-cyan-dark);
+            padding: 0.625rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+        }
+
+        /* Ценови карти */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .pricing-card:active {
+            transform: translateY(-8px) scale(0.98);
+        }
+
+        /* Premium карта */
+        .pricing-card.premium {
+            border: 3px solid var(--gold);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15), var(--shadow-lg);
+        }
+
+        .pricing-card.premium::before {
+            content: '★ НАЙ-ИЗБИРАН';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--gray-900);
+            padding: 0.5rem 3rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transform: rotate(45deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-card.premium:hover {
+            box-shadow: 0 30px 60px rgba(251, 191, 36, 0.25), var(--shadow-lg);
+        }
+
+        /* Standard карта */
+        .pricing-card.standard {
+            border: 2px solid var(--gray-100);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-card.standard:hover {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 25px 50px rgba(8, 145, 178, 0.15), var(--shadow-lg);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .pricing-card.premium .pricing-header {
+            border-bottom-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card.premium .pricing-name {
+            color: var(--gold-dark);
+        }
+
+        .pricing-desc {
+            font-size: 0.95rem;
+            color: var(--gray-500);
+        }
+
+        .pricing-price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--gray-900);
+            line-height: 1;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-card.premium .pricing-price {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray-500);
+            display: block;
+            margin-top: 0.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            font-size: 1.05rem;
+            color: var(--gray-700);
+        }
+
+        .pricing-card.premium .pricing-features li {
+            border-bottom-color: rgba(251, 191, 36, 0.2);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-cyan-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .pricing-card.premium .feature-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--gray-900);
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 1.25rem;
+            border-radius: 16px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .pricing-card.standard .pricing-btn {
+            background: var(--gray-900);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-card.standard .pricing-btn:hover {
+            background: var(--primary-cyan);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-cyan);
+        }
+
+        .pricing-card.premium .pricing-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--gray-900);
+            box-shadow: var(--shadow-gold);
+        }
+
+        .pricing-card.premium .pricing-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(251, 191, 36, 0.4);
+        }
+
+        .pricing-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* Детайли за услуги */
+        .services-detail {
+            padding: 100px 2rem;
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-box {
+            background: var(--off-white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-cyan);
+            box-shadow: 0 20px 40px rgba(8, 145, 178, 0.1);
+        }
+
+        .service-box:active {
+            transform: translateY(-5px) scale(0.98);
+        }
+
+        .service-icon-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-cyan-light));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 15px 35px rgba(8, 145, 178, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .service-box:hover .service-icon-large {
+            transform: rotate(10deg) scale(1.1);
+            box-shadow: 0 20px 40px rgba(8, 145, 178, 0.4);
+        }
+
+        .service-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+        }
+
+        .service-box p {
+            color: var(--gray-600);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--primary-cyan-dark));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.3;
+            animation: pattern-move 20s linear infinite;
+        }
+
+        @keyframes pattern-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn-white {
+            background: white;
+            color: var(--primary-cyan-dark);
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-size: 1.125rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .cta-btn-white:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Футър */
+        .footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 60px 2rem 40px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-brand h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .footer-brand h3 span {
+            color: var(--primary-cyan);
+        }
+
+        .footer-brand p {
+            color: var(--gray-400);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            color: var(--gray-500);
+            font-size: 0.95rem;
+        }
+
+        /* Мобилна */
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                gap: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                height: 70px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--gray-100);
+                transform: translateY(-150%);
+                transition: transform 0.4s ease;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero {
+                padding: 140px 1.5rem 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.premium::before {
+                right: -30px;
+                padding: 0.4rem 2.5rem;
+                font-size: 0.7rem;
+            }
+
+            .pricing-price {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-card {
+                padding: 2rem;
+            }
+
+            .pricing-price {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo" onclick="createConfetti(event)">EM<span>A</span>V</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" onclick="createConfetti(event)">Начало</a></li>
+                <li><a href="dokazatelstva.html" onclick="createConfetti(event)">Доказателства</a></li>
+                <li><a href="proekt.html" class="nav-cta" onclick="createConfetti(event)">Запитване за Проект</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню" onclick="createConfetti(event)">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                Премиум Услуги
+            </div>
+            <h1>Изберете Вашия <span class="highlight">План</span></h1>
+            <p>Професионални уеб решения с пълна подкрепа. Без скрити такси. Без компромиси.</p>
+        </div>
+    </section>
+
+    <!-- Ценови планове -->
+    <section class="pricing-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Ценообразуване</span>
+                <h2 class="section-title">Инвестиция в Бъдещето</h2>
+                <p class="section-subtitle">Изберете плана, който най-добре отговаря на нуждите на вашия бизнес</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Еднократен план -->
+                <div class="pricing-card standard" onclick="createConfetti(event)">
+                    <div class="pricing-header">
+                        <div class="pricing-name">Пълна Собственост</div>
+                        <div class="pricing-desc">Еднократно плащане, вечна стойност</div>
+                        <div class="pricing-price">
+                            849€
+                            <span>единично плащане</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Пълна собственост върху сайта
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Персонализиран дизайн
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Професионален домейн включен
+                        </li>
+                        <li>
+                            <span class="feature-icon">€"</span>
+                            3 месеца пълна поддръжка
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            SEO оптимизация
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Мобилна версия
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Система за записване
+                        </li>
+                    </ul>
+                    <a href="proekt.html" class="pricing-btn" onclick="createConfetti(event)">
+                        Избери Този План
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Месечен план -->
+                <div class="pricing-card premium" onclick="createConfetti(event)">
+                    <div class="pricing-header">
+                        <div class="pricing-name">Премиум Абонамент</div>
+                        <div class="pricing-desc">Непрекъсната подкрепа и растеж</div>
+                        <div class="pricing-price">
+                            179€
+                            <span>месечно</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Всичко от плана за собственост
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Неограничена поддръжка 24/7
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Професионален хостинг включен
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Персонализиран домейн
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Месечни SEO актуализации
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Приоритетна подкрепа
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            Редовни бекъпи и сигурност
+                        </li>
+                    </ul>
+                    <a href="proekt.html" class="pricing-btn" onclick="createConfetti(event)">
+                        Започни Сега
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Детайли за услуги -->
+    <section class="services-detail">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-label">Какво Включваме</span>
+                <h2 class="section-title">Всичко за Успеха Ви</h2>
+                <p class="section-subtitle">Пълен набор от услуги за вашия онлайн бизнес</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18M9 21V9"/>
+                        </svg>
+                    </div>
+                    <h3>Персонализиран Дизайн</h3>
+                    <p>Уникален уебсайт, създаден специално за вашия бранд. Без шаблони. Без компромиси.</p>
+                </div>
+
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Професионален Домейн</h3>
+                    <p>Вашето собствено име в интернет. .com, .bg или друг домейн по избор.</p>
+                </div>
+
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        </svg>
+                    </div>
+                    <h3>Премиум Хостинг</h3>
+                    <p>Бързи сървъри, 99.9% uptime и неограничен трафик за вашия сайт.</p>
+                </div>
+
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Система за Записване</h3>
+                    <p>Онлайн резервации 24/7. Автоматични напомняния и управление на часове.</p>
+                </div>
+
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>SEO Оптимизация</h3>
+                    <p>Високо класиране в Google. Локално търсене и Google Maps интеграция.</p>
+                </div>
+
+                <div class="service-box" onclick="createConfetti(event)">
+                    <div class="service-icon-large">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </div>
+                    <h3>Поддръжка 24/7</h3>
+                    <p>Винаги на разположение. Бързи отговори и решаване на проблеми.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Имате Въпроси?</h2>
+            <p>Свържете се с нас за безплатна консултация и персонална оферта</p>
+            <a href="kontakti.html" class="cta-btn-white" onclick="createConfetti(event)">
+                Свържете се с Нас
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Футър -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3 onclick="createConfetti(event)">EM<span>A</span>V</h3>
+                <p>Професионални уеб решения за бизнеси</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> EMAV. Всички права запазени.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Мобилно меню
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', (e) => {
+            createConfetti(e);
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+            });
+        });
+
+        // Скрол ефект на навигация
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Динамична година
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // КОНФЕТИ
+        function createConfetti(event) {
+            const colors = ['#0891B2', '#67E8F9', '#0E7490', '#FBBF24', '#F59E0B'];
+            const confettiCount = 25;
+            
+            const x = event.clientX;
+            const y = event.clientY;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / confettiCount;
+                const velocity = 80 + Math.random() * 80;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 80;
+                
+                confetti.style.transform = `translate(${tx}px, ${ty}px) rotate(${Math.random() * 360}deg)`;
+                confetti.style.animation = `confetti-fall ${1 + Math.random() * 2}s ease-out forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        }
+
+        // Добави конфети на всичко
+        document.querySelectorAll('button, .pricing-card, .service-box').forEach(el => {
+            el.addEventListener('click', createConfetti);
+        });
+    </script>
+</body>
+</html>
